@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+}
+
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+.btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.text {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.final-btn {
+  background: #ff4d6d;
+  padding: 15px;
+  margin: 20px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+textarea {
+  width: 80%;
+  height: 120px;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.send-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <img src="thinking.png" class="image">
+  <button class="btn" onclick="nextSlide()">
+    I don’t know if you felt the same…
+  </button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <img src="office.png" class="image">
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <img src="tea.png" class="image">
+  <button class="btn" onclick="nextSlide()">
+    That day… it wasn’t just tea
+  </button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <img src="tea.png" class="image">
+  <div class="text">But I remember</div>
+  <button class="btn" onclick="nextSlide()">What I felt</button>
+</div>
+
+<!-- FINAL SLIDE -->
+<div class="slide" id="lastSlide">
+  <img src="thinking.png" class="image">
+
+  <div class="final-btn" onclick="showForm()">
+    but it meant a lot to me.<br>
+    If you feel anything, you can tell me
+  </div>
+
+  <div id="formBox" style="display:none;">
+    <textarea id="message" placeholder="Write what you feel..."></textarea><br>
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+  slides[current].classList.remove("active");
+  current++;
+  slides[current].classList.add("active");
+}
+
+function showForm() {
+  document.getElementById("formBox").style.display = "block";
+}
+
+function sendMessage() {
+  const text = document.getElementById("message").value;
+
+  if(text.trim() === "") {
+    alert("Please write something ");
+    return;
+  }
+
+  alert("Sent ");
+}
+</script>
+
+</body>
+</html>
